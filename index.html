@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AnimaClip Studio — Estúdio de Animação 2D</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+
+  <!-- =========================================================
+       TELA 1: HUB / GALERIA DE PROJETOS (HOME)
+       ========================================================= -->
+  <div id="home-view" class="home-view">
+    <header class="home-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <i class="fa-solid fa-clapperboard"></i>
+        </div>
+        <div class="brand-meta">
+          <h1>AnimaClip Studio</h1>
+          <span>Estúdio de Animação 2D Local</span>
+        </div>
+      </div>
+
+      <div class="home-search-bar">
+        <div class="input-with-icon">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="project-search" placeholder="Buscar projetos por nome..." autocomplete="off">
+        </div>
+        <select id="project-sort" class="select-control" title="Ordenar projetos">
+          <option value="updated-desc">Mais recentes</option>
+          <option value="updated-asc">Mais antigos</option>
+          <option value="name-asc">Nome (A-Z)</option>
+          <option value="fps-desc">Maior FPS</option>
+        </select>
+      </div>
+
+      <div class="home-actions">
+        <button type="button" id="btn-toggle-theme-home" class="btn btn-icon btn-ghost" title="Alternar tema claro/escuro">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <button type="button" id="btn-import-project-home" class="btn btn-secondary">
+          <i class="fa-solid fa-file-import"></i>
+          <span>Importar</span>
+        </button>
+        <button type="button" id="btn-backup-all" class="btn btn-secondary" title="Exportar todos os projetos salvos">
+          <i class="fa-solid fa-file-zipper"></i>
+          <span>Backup Geral</span>
+        </button>
+        <button type="button" id="btn-new-project-home" class="btn btn-primary">
+          <i class="fa-solid fa-plus"></i>
+          <span>Novo Projeto</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <!-- Faixa de Modelos Rápidos -->
+      <section class="home-section templates-section">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Começar Rápido</h2>
+          <span class="section-subtitle">Escolha um modelo pronto ou crie dimensões personalizadas</span>
+        </div>
+        <div class="templates-grid">
+          <button type="button" class="template-card" data-template="classic-hd">
+            <div class="template-preview ratio-16-9">
+              <i class="fa-solid fa-film"></i>
+            </div>
+            <div class="template-info">
+              <strong>Animação HD 16:9</strong>
+              <span>1280 x 720 px · 12 FPS</span>
+            </div>
+          </button>
+
+          <button type="button" class="template-card" data-template="reels-vertical">
+            <div class="template-preview ratio-9-16">
+              <i class="fa-solid fa-mobile"></i>
+            </div>
+            <div class="template-info">
+              <strong>Shorts / Reels 9:16</strong>
+              <span>1080 x 1920 px · 24 FPS</span>
+            </div>
+          </button>
+
+          <button type="button" class="template-card" data-template="square-gif">
+            <div class="template-preview ratio-1-1">
+              <i class="fa-regular fa-square"></i>
+            </div>
+            <div class="template-info">
+              <strong>Quadrado / GIF 1:1</strong>
+              <span>1080 x 1080 px · 12 FPS</span>
+            </div>
+          </button>
+
+          <button type="button" class="template-card template-highlight" data-template="demo-bounce">
+            <div class="template-preview ratio-4-3">
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <div class="template-info">
+              <strong>Demo: Bola Quicando</strong>
+              <span>800 x 600 px · 12 FPS · 8 quadros</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Lista de Projetos Salvos Localmente -->
+      <section class="home-section projects-section">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2><i class="fa-solid fa-folder-open"></i> Meus Projetos</h2>
+            <span id="projects-count" class="badge-pill">0 projetos</span>
+          </div>
+          <div class="storage-meta">
+            <span id="storage-usage-badge" class="storage-pill" title="Armazenamento local no IndexedDB">
+              <i class="fa-solid fa-database"></i>
+              <span>Armazenamento local ativo</span>
+            </span>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+
+        <div id="projects-empty-state" class="empty-state hidden">
+          <div class="empty-icon">
+            <i class="fa-solid fa-clapperboard"></i>
+          </div>
+          <h3>Nenhum projeto encontrado</h3>
+          <p>Crie sua primeira animação do zero, experimente a demo interativa ou importe um projeto salvo em <strong>.json</strong>, <strong>pasta</strong> ou <strong>.zip</strong>.</p>
+          <div class="empty-actions">
+            <button type="button" id="btn-empty-new" class="btn btn-primary">
+              <i class="fa-solid fa-plus"></i>
+              <span>Criar Novo Projeto</span>
+            </button>
+            <button type="button" id="btn-empty-import" class="btn btn-secondary">
+              <i class="fa-solid fa-file-import"></i>
+              <span>Importar Projeto</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Overlay de Arrastar e Soltar Projeto -->
+    <div id="home-dropzone" class="drop-overlay hidden">
+      <div class="drop-overlay-card">
+        <i class="fa-solid fa-file-import"></i>
+        <h3>Solte para importar o projeto</h3>
+        <p>Arquivos .json ou .zip exportados pelo AnimaClip Studio</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TELA 2: ESTÚDIO DE ANIMAÇÃO (EDITOR COMPLETO)
+       ========================================================= -->
+  <div id="studio-view" class="studio-view hidden">
+
+    <!-- BARRA SUPERIOR -->
+    <header class="studio-topbar">
+      <div class="topbar-group topbar-left">
+        <button type="button" id="btn-back-home" class="btn btn-icon btn-ghost" title="Voltar para Meus Projetos">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="project-title-wrap">
+          <input type="text" id="project-title-input" class="project-title-input" value="Sem Título" maxlength="60" aria-label="Nome do projeto">
+          <button type="button" id="btn-save-now" class="save-status-btn" title="Salvar agora localmente (Ctrl+S)">
+            <i id="save-status-icon" class="fa-solid fa-circle-check"></i>
+            <span id="save-status-text">Salvo</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-group topbar-center">
+        <div class="btn-group">
+          <button type="button" id="btn-undo" class="btn btn-icon btn-ghost" title="Desfazer (Ctrl+Z)" disabled>
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+          <button type="button" id="btn-redo" class="btn btn-icon btn-ghost" title="Refazer (Ctrl+Y)" disabled>
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+        </div>
+
+        <span class="topbar-divider"></span>
+
+        <div class="btn-group stage-nav-group">
+          <button type="button" id="btn-zoom-out" class="btn btn-icon btn-ghost" title="Diminuir zoom (-)">
+            <i class="fa-solid fa-magnifying-glass-minus"></i>
+          </button>
+          <button type="button" id="zoom-display" class="btn btn-ghost btn-compact" title="Resetar zoom para 100%">100%</button>
+          <button type="button" id="btn-zoom-in" class="btn btn-icon btn-ghost" title="Aumentar zoom (+)">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+          </button>
+          <button type="button" id="btn-fit-stage" class="btn btn-icon btn-ghost" title="Ajustar canvas à tela (Ctrl+0)">
+            <i class="fa-solid fa-expand"></i>
+          </button>
+        </div>
+
+        <div class="btn-group stage-rot-group">
+          <button type="button" id="btn-rotate-left" class="btn btn-icon btn-ghost" title="Girar palco para esquerda">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+          <button type="button" id="rotation-display" class="btn btn-ghost btn-compact" title="Resetar rotação para 0 graus">0°</button>
+          <button type="button" id="btn-rotate-right" class="btn btn-icon btn-ghost" title="Girar palco para direita">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+        </div>
+
+        <span class="topbar-divider"></span>
+
+        <div class="btn-group assist-group">
+          <button type="button" id="btn-toggle-onion" class="btn btn-ghost btn-toggle active" title="Ativar/Desativar Onion Skin (O)">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+            <span class="hide-sm">Onion</span>
+          </button>
+          <button type="button" id="btn-onion-settings" class="btn btn-icon btn-ghost btn-chevron-trigger" title="Configurar Onion Skin">
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+          <button type="button" id="btn-toggle-grid" class="btn btn-icon btn-ghost btn-toggle" title="Grade e Guias de Proporção">
+            <i class="fa-solid fa-border-all"></i>
+          </button>
+          <button type="button" id="btn-toggle-symmetry" class="btn btn-icon btn-ghost btn-toggle" title="Espelho / Simetria">
+            <i class="fa-solid fa-arrows-left-right"></i>
+          </button>
+          <button type="button" id="btn-toggle-stylus-only" class="btn btn-icon btn-ghost btn-toggle" title="Modo Apenas Caneta (rejeição de toque)">
+            <i class="fa-solid fa-pen-nib"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-group topbar-right">
+        <button type="button" id="btn-toggle-theme-studio" class="btn btn-icon btn-ghost" title="Alternar tema claro/escuro">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <button type="button" id="btn-project-settings" class="btn btn-ghost" title="Configurações de FPS, Proporção, Canvas e Fundo">
+          <i class="fa-solid fa-sliders"></i>
+          <span class="hide-md">Canvas / FPS</span>
+        </button>
+        <button type="button" id="btn-project-transfer" class="btn btn-ghost" title="Exportar ou Importar projeto (.json ou Pasta)">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span class="hide-md">Projeto</span>
+        </button>
+        <button type="button" id="btn-export-animation" class="btn btn-primary" title="Exportar Vídeo, GIF ou Sequência de Imagens">
+          <i class="fa-solid fa-file-export"></i>
+          <span>Exportar</span>
+        </button>
+        <button type="button" id="btn-toggle-inspector" class="btn btn-icon btn-ghost active" title="Mostrar/Ocultar Camadas">
+          <i class="fa-solid fa-layer-group"></i>
+        </button>
+        <button type="button" id="btn-shortcuts-modal" class="btn btn-icon btn-ghost" title="Atalhos e Ajuda">
+          <i class="fa-solid fa-keyboard"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ÁREA DE TRABALHO PRINCIPAL -->
+    <div class="studio-workspace">
+
+      <!-- DOCK ESQUERDO DE FERRAMENTAS -->
+      <aside id="tool-dock" class="tool-dock" aria-label="Ferramentas de desenho e edição">
+        <div class="tool-buttons">
+          <button type="button" class="tool-btn active" data-tool="brush" data-popover="popover-brush" title="Desenhar / Pincéis (B) — clique novamente para opções">
+            <i id="active-brush-icon" class="fa-solid fa-pen-nib"></i>
+            <span class="tool-badge-dot"></span>
+          </button>
+
+          <button type="button" class="tool-btn" data-tool="eraser" data-popover="popover-eraser" title="Borracha (E) — clique novamente para opções">
+            <i class="fa-solid fa-eraser"></i>
+          </button>
+
+          <button type="button" class="tool-btn" data-tool="fill" data-popover="popover-fill" title="Balde de Tinta (G) — clique novamente para tolerância">
+            <i class="fa-solid fa-fill-drip"></i>
+          </button>
+
+          <button type="button" class="tool-btn" data-tool="select" data-popover="popover-select" title="Selecionar Laço / Retângulo (L)">
+            <i id="active-select-icon" class="fa-solid fa-draw-polygon"></i>
+          </button>
+
+          <button type="button" class="tool-btn" data-tool="shape" data-popover="popover-shape" title="Formas Geométricas e Réguas (U)">
+            <i class="fa-solid fa-shapes"></i>
+          </button>
+
+          <button type="button" class="tool-btn" data-tool="text" data-popover="popover-text" title="Adicionar Texto (T)">
+            <i class="fa-solid fa-font"></i>
+          </button>
+
+          <button type="button" class="tool-btn" data-tool="eyedropper" title="Conta-gotas (I)">
+            <i class="fa-solid fa-eye-dropper"></i>
+          </button>
+
+          <button type="button" class="tool-btn" data-tool="hand" title="Mover Palco / Pan (Espaço + Arrastar)">
+            <i class="fa-solid fa-hand"></i>
+          </button>
+
+          <span class="tool-divider"></span>
+
+          <button type="button" id="btn-import-image" class="tool-btn" title="Importar Imagem para o Quadro (Ctrl+I)">
+            <i class="fa-solid fa-image"></i>
+          </button>
+
+          <button type="button" id="btn-color-picker" class="color-swatch-btn" data-popover="popover-color" title="Cor Atual e Paletas">
+            <span id="current-color-dot" class="color-swatch-inner"></span>
+          </button>
+        </div>
+
+        <!-- Controle Rápido de Tamanho do Traço -->
+        <div class="quick-size-control" title="Tamanho rápido ([ / ])">
+          <div class="quick-brush-preview-wrap">
+            <span id="quick-brush-preview" class="quick-brush-preview"></span>
+          </div>
+          <input type="range" id="quick-size-slider" min="1" max="150" value="8" orient="vertical" aria-label="Tamanho da ferramenta">
+          <span id="quick-size-value" class="quick-size-value">8px</span>
+        </div>
+      </aside>
+
+      <!-- POPOVERS FLUTUANTES DE CONFIGURAÇÃO DAS FERRAMENTAS -->
+      <div id="popovers-layer" class="popovers-layer">
+
+        <!-- Popover Pincel / Caneta -->
+        <section id="popover-brush" class="tool-popover hidden" role="dialog" aria-label="Configurações do pincel">
+          <div class="popover-header">
+            <h3><i class="fa-solid fa-pen-nib"></i> Desenhar</h3>
+            <button type="button" class="btn-close-popover" data-close-popover><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="popover-body">
+            <div class="brush-presets-grid">
+              <button type="button" class="brush-preset-btn active" data-brush-type="pen">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>Caneta</span>
+              </button>
+              <button type="button" class="brush-preset-btn" data-brush-type="pencil">
+                <i class="fa-solid fa-pencil"></i>
+                <span>Lápis</span>
+              </button>
+              <button type="button" class="brush-preset-btn" data-brush-type="brush">
+                <i class="fa-solid fa-paintbrush"></i>
+                <span>Pincel</span>
+              </button>
+              <button type="button" class="brush-preset-btn" data-brush-type="marker">
+                <i class="fa-solid fa-highlighter"></i>
+                <span>Marcador</span>
+              </button>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Tamanho</span>
+                <strong id="brush-size-label">8 px</strong>
+              </div>
+              <input type="range" id="brush-size" min="1" max="150" value="8">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Opacidade</span>
+                <strong id="brush-opacity-label">100%</strong>
+              </div>
+              <input type="range" id="brush-opacity" min="5" max="100" value="100">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Estabilizador</span>
+                <strong id="brush-smooth-label">35%</strong>
+              </div>
+              <input type="range" id="brush-smooth" min="0" max="90" value="35">
+            </div>
+
+            <label class="switch-row">
+              <span>Dinâmica de Pressão / Velocidade</span>
+              <input type="checkbox" id="brush-pressure-toggle" checked>
+            </label>
+          </div>
+        </section>
+
+        <!-- Popover Borracha -->
+        <section id="popover-eraser" class="tool-popover hidden" role="dialog" aria-label="Configurações da borracha">
+          <div class="popover-header">
+            <h3><i class="fa-solid fa-eraser"></i> Borracha</h3>
+            <button type="button" class="btn-close-popover" data-close-popover><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="popover-body">
+            <div class="segmented-control">
+              <button type="button" class="seg-btn active" data-eraser-mode="hard">Dura</button>
+              <button type="button" class="seg-btn" data-eraser-mode="soft">Suave</button>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Tamanho</span>
+                <strong id="eraser-size-label">24 px</strong>
+              </div>
+              <input type="range" id="eraser-size" min="2" max="200" value="24">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Opacidade</span>
+                <strong id="eraser-opacity-label">100%</strong>
+              </div>
+              <input type="range" id="eraser-opacity" min="10" max="100" value="100">
+            </div>
+
+            <button type="button" id="btn-clear-active-layer" class="btn btn-danger-outline btn-full">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>Limpar Camada no Quadro</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Popover Balde de Tinta -->
+        <section id="popover-fill" class="tool-popover hidden" role="dialog" aria-label="Configurações do preenchimento">
+          <div class="popover-header">
+            <h3><i class="fa-solid fa-fill-drip"></i> Balde de Tinta</h3>
+            <button type="button" class="btn-close-popover" data-close-popover><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="popover-body">
+            <div class="control-row">
+              <div class="control-label">
+                <span>Tolerância de Cor</span>
+                <strong id="fill-tolerance-label">32</strong>
+              </div>
+              <input type="range" id="fill-tolerance" min="0" max="128" value="32">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Expansão de Borda</span>
+                <strong id="fill-expand-label">1 px</strong>
+              </div>
+              <input type="range" id="fill-expand" min="0" max="4" value="1">
+            </div>
+
+            <label class="switch-row">
+              <span>Referenciar todas as camadas</span>
+              <input type="checkbox" id="fill-all-layers">
+            </label>
+          </div>
+        </section>
+
+        <!-- Popover Seleção -->
+        <section id="popover-select" class="tool-popover hidden" role="dialog" aria-label="Configurações de seleção">
+          <div class="popover-header">
+            <h3><i class="fa-solid fa-draw-polygon"></i> Selecionar</h3>
+            <button type="button" class="btn-close-popover" data-close-popover><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="popover-body">
+            <div class="segmented-control">
+              <button type="button" class="seg-btn active" data-select-mode="lasso">
+                <i class="fa-solid fa-draw-polygon"></i> Laço
+              </button>
+              <button type="button" class="seg-btn" data-select-mode="rect">
+                <i class="fa-solid fa-vector-square"></i> Retângulo
+              </button>
+            </div>
+
+            <div class="popover-action-grid">
+              <button type="button" id="btn-select-all" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-object-group"></i> Tudo
+              </button>
+              <button type="button" id="btn-sel-cut" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-scissors"></i> Recortar
+              </button>
+              <button type="button" id="btn-sel-copy" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-copy"></i> Copiar
+              </button>
+              <button type="button" id="btn-sel-paste" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-paste"></i> Colar
+              </button>
+              <button type="button" id="btn-sel-flip-h" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrows-left-right"></i> Espelhar H
+              </button>
+              <button type="button" id="btn-sel-flip-v" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrows-up-down"></i> Espelhar V
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Popover Formas e Simetria -->
+        <section id="popover-shape" class="tool-popover hidden" role="dialog" aria-label="Formas geométricas e simetria">
+          <div class="popover-header">
+            <h3><i class="fa-solid fa-shapes"></i> Formas & Réguas</h3>
+            <button type="button" class="btn-close-popover" data-close-popover><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="popover-body">
+            <div class="shape-presets-grid">
+              <button type="button" class="shape-preset-btn active" data-shape-type="line" title="Linha Reta">
+                <i class="fa-solid fa-minus"></i>
+                <span>Linha</span>
+              </button>
+              <button type="button" class="shape-preset-btn" data-shape-type="rect" title="Retângulo / Quadrado">
+                <i class="fa-regular fa-square"></i>
+                <span>Retângulo</span>
+              </button>
+              <button type="button" class="shape-preset-btn" data-shape-type="ellipse" title="Elipse / Círculo">
+                <i class="fa-regular fa-circle"></i>
+                <span>Círculo</span>
+              </button>
+              <button type="button" class="shape-preset-btn" data-shape-type="triangle" title="Triângulo">
+                <i class="fa-solid fa-play fa-rotate-270"></i>
+                <span>Triângulo</span>
+              </button>
+            </div>
+
+            <div class="control-row">
+              <label class="field-label" for="shape-fill-mode">Estilo da Forma</label>
+              <select id="shape-fill-mode" class="select-control">
+                <option value="stroke">Apenas Contorno</option>
+                <option value="fill">Preenchida</option>
+                <option value="both">Contorno + Preenchimento</option>
+              </select>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Espessura do Contorno</span>
+                <strong id="shape-stroke-label">6 px</strong>
+              </div>
+              <input type="range" id="shape-stroke-width" min="1" max="80" value="6">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Opacidade</span>
+                <strong id="shape-opacity-label">100%</strong>
+              </div>
+              <input type="range" id="shape-opacity" min="10" max="100" value="100">
+            </div>
+
+            <label class="switch-row">
+              <span>Travar Proporção 1:1 (Shift)</span>
+              <input type="checkbox" id="shape-constrain-ratio">
+            </label>
+          </div>
+        </section>
+
+        <!-- Popover Texto -->
+        <section id="popover-text" class="tool-popover hidden" role="dialog" aria-label="Ferramenta de texto">
+          <div class="popover-header">
+            <h3><i class="fa-solid fa-font"></i> Texto</h3>
+            <button type="button" class="btn-close-popover" data-close-popover><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="popover-body">
+            <div class="control-row">
+              <label class="field-label" for="text-tool-input">Conteúdo do Texto</label>
+              <textarea id="text-tool-input" rows="2" placeholder="Digite seu texto e clique no palco ou em Inserir..."></textarea>
+            </div>
+
+            <div class="control-row">
+              <label class="field-label" for="text-font-family">Fonte</label>
+              <select id="text-font-family" class="select-control">
+                <option value="sans-serif">Sans Serif Moderna</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="'Comic Sans MS', cursive, sans-serif">Quadrinhos / Cartoon</option>
+                <option value="Georgia, serif">Serif Clássica</option>
+                <option value="'Courier New', monospace">Monoespaçada</option>
+                <option value="Impact, sans-serif">Impacto / Título</option>
+              </select>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Tamanho da Fonte</span>
+                <strong id="text-size-label">48 px</strong>
+              </div>
+              <input type="range" id="text-font-size" min="12" max="220" value="48">
+            </div>
+
+            <div class="text-style-toolbar">
+              <button type="button" id="text-bold" class="btn btn-icon btn-secondary btn-toggle" title="Negrito">
+                <i class="fa-solid fa-bold"></i>
+              </button>
+              <button type="button" id="text-italic" class="btn btn-icon btn-secondary btn-toggle" title="Itálico">
+                <i class="fa-solid fa-italic"></i>
+              </button>
+              <span class="toolbar-sep"></span>
+              <button type="button" class="btn btn-icon btn-secondary active" data-text-align="left" title="Alinhar à esquerda">
+                <i class="fa-solid fa-align-left"></i>
+              </button>
+              <button type="button" class="btn btn-icon btn-secondary" data-text-align="center" title="Centralizar">
+                <i class="fa-solid fa-align-center"></i>
+              </button>
+              <button type="button" class="btn btn-icon btn-secondary" data-text-align="right" title="Alinhar à direita">
+                <i class="fa-solid fa-align-right"></i>
+              </button>
+            </div>
+
+            <button type="button" id="btn-apply-text" class="btn btn-primary btn-full">
+              <i class="fa-solid fa-check"></i>
+              <span>Inserir Texto no Quadro</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Popover Seletor de Cor Avançado -->
+        <section id="popover-color" class="tool-popover tool-popover-wide hidden" role="dialog" aria-label="Seletor de cores e paletas">
+          <div class="popover-header">
+            <h3><i class="fa-solid fa-palette"></i> Seletor de Cores</h3>
+            <button type="button" class="btn-close-popover" data-close-popover><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="popover-body">
+            <div class="color-picker-sv-wrap">
+              <canvas id="color-sv-canvas" width="240" height="150"></canvas>
+              <span id="color-sv-cursor" class="color-sv-cursor"></span>
+            </div>
+
+            <div class="color-sliders">
+              <input type="range" id="color-hue-slider" class="hue-slider" min="0" max="360" value="210" aria-label="Matiz">
+              <input type="range" id="color-alpha-slider" class="alpha-slider" min="0" max="100" value="100" aria-label="Opacidade da cor">
+            </div>
+
+            <div class="color-inputs-row">
+              <div class="color-compare">
+                <span id="color-prev-preview" title="Cor anterior"></span>
+                <span id="color-curr-preview" title="Cor atual"></span>
+              </div>
+              <div class="hex-input-wrap">
+                <label for="color-hex-input">HEX</label>
+                <input type="text" id="color-hex-input" value="#2563EB" maxlength="7">
+              </div>
+              <div class="rgb-mini">
+                <input type="number" id="color-r-input" min="0" max="255" value="37" aria-label="Vermelho">
+                <input type="number" id="color-g-input" min="0" max="255" value="99" aria-label="Verde">
+                <input type="number" id="color-b-input" min="0" max="255" value="235" aria-label="Azul">
+              </div>
+            </div>
+
+            <div class="palette-section">
+              <div class="palette-header">
+                <span>Cores Recentes</span>
+              </div>
+              <div id="recent-colors-list" class="swatches-grid"></div>
+            </div>
+
+            <div class="palette-section">
+              <div class="palette-header">
+                <span>Paleta do Estúdio</span>
+                <button type="button" id="btn-add-palette-color" class="btn btn-xs btn-secondary" title="Salvar cor atual na paleta">
+                  <i class="fa-solid fa-plus"></i> Salvar cor
+                </button>
+              </div>
+              <div id="palette-colors-list" class="swatches-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Popover Onion Skin -->
+        <section id="popover-onion" class="tool-popover popover-top-anchored hidden" role="dialog" aria-label="Configurações de Onion Skin">
+          <div class="popover-header">
+            <h3><i class="fa-solid fa-circle-half-stroke"></i> Onion Skin</h3>
+            <button type="button" class="btn-close-popover" data-close-popover><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="popover-body">
+            <label class="switch-row">
+              <span>Ativar Papel Vegetal (Onion Skin)</span>
+              <input type="checkbox" id="onion-enabled" checked>
+            </label>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Quadros Anteriores</span>
+                <strong id="onion-prev-label">2</strong>
+              </div>
+              <input type="range" id="onion-prev-count" min="0" max="5" value="2">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Quadros Posteriores</span>
+                <strong id="onion-next-label">1</strong>
+              </div>
+              <input type="range" id="onion-next-count" min="0" max="5" value="1">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Opacidade Base</span>
+                <strong id="onion-opacity-label">35%</strong>
+              </div>
+              <input type="range" id="onion-opacity" min="5" max="80" value="35">
+            </div>
+
+            <label class="switch-row">
+              <span>Colorir Antes (Vermelho) / Depois (Verde)</span>
+              <input type="checkbox" id="onion-tinted" checked>
+            </label>
+
+            <label class="switch-row">
+              <span>Pular quadros em branco</span>
+              <input type="checkbox" id="onion-skip-empty">
+            </label>
+          </div>
+        </section>
+
+        <!-- Popover Grade, Guias e Simetria -->
+        <section id="popover-grid" class="tool-popover popover-top-anchored hidden" role="dialog" aria-label="Grade, guias e simetria">
+          <div class="popover-header">
+            <h3><i class="fa-solid fa-border-all"></i> Grade, Guias e Simetria</h3>
+            <button type="button" class="btn-close-popover" data-close-popover><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="popover-body">
+            <label class="switch-row">
+              <span>Exibir Grade</span>
+              <input type="checkbox" id="grid-enabled">
+            </label>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Tamanho da Grade</span>
+                <strong id="grid-size-label">32 px</strong>
+              </div>
+              <input type="range" id="grid-size" min="8" max="128" step="4" value="32">
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Opacidade da Grade</span>
+                <strong id="grid-opacity-label">25%</strong>
+              </div>
+              <input type="range" id="grid-opacity" min="5" max="80" value="25">
+            </div>
+
+            <label class="switch-row">
+              <span>Regra dos Terços</span>
+              <input type="checkbox" id="guides-thirds">
+            </label>
+
+            <label class="switch-row">
+              <span>Zona Segura (Safe Frame)</span>
+              <input type="checkbox" id="guides-safezone">
+            </label>
+
+            <div class="control-row">
+              <label class="field-label" for="symmetry-mode-select">Espelho / Simetria ao Desenhar</label>
+              <select id="symmetry-mode-select" class="select-control">
+                <option value="none">Desativado</option>
+                <option value="vertical">Espelho Vertical (Esquerda/Direita)</option>
+                <option value="horizontal">Espelho Horizontal (Cima/Baixo)</option>
+                <option value="quad">Simetria Quádrupla</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- PALCO CENTRAL DE ANIMAÇÃO -->
+      <main id="stage-viewport" class="stage-viewport">
+        <div id="stage-transform-wrapper" class="stage-transform-wrapper">
+          <div id="stage-canvas-stack" class="stage-canvas-stack">
+            <canvas id="canvas-bg"></canvas>
+            <canvas id="canvas-onion-prev"></canvas>
+            <canvas id="canvas-onion-next"></canvas>
+            <canvas id="canvas-layers-composite"></canvas>
+            <canvas id="canvas-active-stroke"></canvas>
+            <canvas id="canvas-overlay"></canvas>
+
+            <!-- Caixa de Transformação Livre para Seleção e Imagens Importadas -->
+            <div id="transform-box" class="transform-box hidden">
+              <div class="transform-rot-stem"></div>
+              <button type="button" class="transform-handle handle-rot" data-handle="rot" title="Arraste para girar">
+                <i class="fa-solid fa-rotate"></i>
+              </button>
+              <span class="transform-handle handle-nw" data-handle="nw"></span>
+              <span class="transform-handle handle-n" data-handle="n"></span>
+              <span class="transform-handle handle-ne" data-handle="ne"></span>
+              <span class="transform-handle handle-e" data-handle="e"></span>
+              <span class="transform-handle handle-se" data-handle="se"></span>
+              <span class="transform-handle handle-s" data-handle="s"></span>
+              <span class="transform-handle handle-sw" data-handle="sw"></span>
+              <span class="transform-handle handle-w" data-handle="w"></span>
+
+              <div id="transform-actions-bar" class="transform-actions-bar">
+                <button type="button" id="btn-tf-commit" class="btn btn-xs btn-primary" title="Aplicar transformação (Enter)">
+                  <i class="fa-solid fa-check"></i> Aplicar
+                </button>
+                <button type="button" id="btn-tf-flip-h" class="btn btn-xs btn-secondary" title="Espelhar horizontalmente">
+                  <i class="fa-solid fa-arrows-left-right"></i>
+                </button>
+                <button type="button" id="btn-tf-flip-v" class="btn btn-xs btn-secondary" title="Espelhar verticalmente">
+                  <i class="fa-solid fa-arrows-up-down"></i>
+                </button>
+                <button type="button" id="btn-tf-duplicate" class="btn btn-xs btn-secondary" title="Duplicar seleção">
+                  <i class="fa-solid fa-clone"></i>
+                </button>
+                <button type="button" id="btn-tf-delete" class="btn btn-xs btn-danger" title="Excluir seleção (Delete)">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cursor Visual Dinâmico do Pincel/Borracha -->
+        <div id="brush-cursor" class="brush-cursor hidden" aria-hidden="true"></div>
+
+        <!-- HUD Discreto do Palco -->
+        <div id="stage-hud" class="stage-hud">
+          <span id="hud-dimensions">1280 x 720 · 16:9 · 12 FPS</span>
+          <span id="hud-cursor-coords">X: 0, Y: 0</span>
+          <span id="hud-tool-hint">Pincel ativo · Espaço + arrastar move o palco</span>
+        </div>
+
+        <!-- Overlay de Arrastar Imagem para o Canvas -->
+        <div id="stage-drop-overlay" class="drop-overlay hidden">
+          <div class="drop-overlay-card">
+            <i class="fa-solid fa-images"></i>
+            <h3>Solte a imagem no quadro atual</h3>
+            <p>Você poderá mover, girar e redimensionar antes de aplicar</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- PAINEL DIREITO: CAMADAS E FUNDO RÁPIDO -->
+      <aside id="inspector-panel" class="inspector-panel" aria-label="Camadas e propriedades do canvas">
+        <div class="inspector-section layers-section">
+          <div class="inspector-header">
+            <h3><i class="fa-solid fa-layer-group"></i> Camadas</h3>
+            <button type="button" id="btn-add-layer" class="btn btn-icon btn-xs btn-primary" title="Nova camada">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+
+          <div class="layer-active-controls">
+            <div class="control-row">
+              <div class="control-label">
+                <span>Opacidade</span>
+                <strong id="layer-opacity-label">100%</strong>
+              </div>
+              <input type="range" id="layer-opacity-slider" min="0" max="100" value="100">
+            </div>
+
+            <div class="control-row">
+              <select id="layer-blend-select" class="select-control select-sm" title="Modo de mesclagem da camada">
+                <option value="source-over">Normal</option>
+                <option value="multiply">Multiplicar (Sombra)</option>
+                <option value="screen">Tela (Brilho)</option>
+                <option value="overlay">Sobrepor</option>
+                <option value="darken">Escurecer</option>
+                <option value="lighten">Clarear</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="layers-list" class="layers-list"></div>
+
+          <div class="layers-footer-actions">
+            <button type="button" id="btn-layer-up" class="btn btn-icon btn-xs btn-secondary" title="Subir camada">
+              <i class="fa-solid fa-chevron-up"></i>
+            </button>
+            <button type="button" id="btn-layer-down" class="btn btn-icon btn-xs btn-secondary" title="Descer camada">
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <button type="button" id="btn-duplicate-layer" class="btn btn-icon btn-xs btn-secondary" title="Duplicar camada">
+              <i class="fa-solid fa-clone"></i>
+            </button>
+            <button type="button" id="btn-merge-layer-down" class="btn btn-icon btn-xs btn-secondary" title="Mesclar com camada abaixo">
+              <i class="fa-solid fa-object-group"></i>
+            </button>
+            <button type="button" id="btn-delete-layer" class="btn btn-icon btn-xs btn-danger-outline" title="Excluir camada">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="inspector-section bg-quick-section">
+          <div class="inspector-header">
+            <h3><i class="fa-solid fa-fill-drip"></i> Fundo do Canvas</h3>
+          </div>
+          <div class="bg-quick-body">
+            <div class="bg-color-row">
+              <label for="quick-bg-color">Cor do Papel</label>
+              <input type="color" id="quick-bg-color" value="#ffffff">
+            </div>
+            <label class="switch-row switch-compact">
+              <span>Fundo Transparente</span>
+              <input type="checkbox" id="quick-bg-transparent">
+            </label>
+            <div class="bg-image-actions">
+              <button type="button" id="btn-set-bg-image" class="btn btn-xs btn-secondary">
+                <i class="fa-solid fa-image"></i> Cenário / Imagem
+              </button>
+              <button type="button" id="btn-clear-bg-image" class="btn btn-xs btn-ghost hidden" title="Remover imagem de fundo">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- DOCK INFERIOR: TIMELINE DE QUADROS E ÁUDIO -->
+    <footer id="timeline-dock" class="timeline-dock">
+      <div class="timeline-toolbar">
+        <div class="timeline-toolbar-left">
+          <button type="button" id="btn-toggle-audio-lane" class="btn btn-sm btn-secondary" title="Mostrar/Ocultar trilha de áudio">
+            <i class="fa-solid fa-wave-square"></i>
+            <span>Áudio</span>
+            <span id="audio-count-badge" class="mini-badge">0</span>
+          </button>
+
+          <button type="button" id="timeline-fps-badge" class="btn btn-sm btn-ghost" title="Clique para ajustar taxa de quadros (FPS)">
+            <i class="fa-solid fa-film"></i>
+            <span id="timeline-fps-text">12 FPS</span>
+          </button>
+        </div>
+
+        <div class="timeline-transport">
+          <button type="button" id="btn-first-frame" class="btn btn-icon btn-ghost btn-sm" title="Primeiro quadro">
+            <i class="fa-solid fa-backward-fast"></i>
+          </button>
+          <button type="button" id="btn-prev-frame" class="btn btn-icon btn-ghost btn-sm" title="Quadro anterior (Seta Esquerda)">
+            <i class="fa-solid fa-backward-step"></i>
+          </button>
+          <button type="button" id="btn-play-pause" class="btn btn-icon btn-play" title="Reproduzir / Pausar (Espaço)">
+            <i id="play-pause-icon" class="fa-solid fa-play"></i>
+          </button>
+          <button type="button" id="btn-next-frame" class="btn btn-icon btn-ghost btn-sm" title="Próximo quadro (Seta Direita)">
+            <i class="fa-solid fa-forward-step"></i>
+          </button>
+          <button type="button" id="btn-last-frame" class="btn btn-icon btn-ghost btn-sm" title="Último quadro">
+            <i class="fa-solid fa-forward-fast"></i>
+          </button>
+          <button type="button" id="btn-toggle-loop" class="btn btn-icon btn-ghost btn-sm active" title="Repetir em loop">
+            <i class="fa-solid fa-repeat"></i>
+          </button>
+
+          <div class="timeline-readout">
+            <span id="timeline-frame-counter">1 / 1</span>
+            <span class="readout-sep">|</span>
+            <span id="timeline-timecode">00:00.00</span>
+          </div>
+        </div>
+
+        <div class="timeline-frame-actions">
+          <div class="frame-hold-control" title="Duração / Exposição do quadro atual (em ticks)">
+            <button type="button" id="btn-frame-hold-dec" class="btn btn-icon btn-xs btn-ghost">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <span id="frame-hold-display">1x</span>
+            <button type="button" id="btn-frame-hold-inc" class="btn btn-icon btn-xs btn-ghost">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+
+          <button type="button" id="btn-copy-frame" class="btn btn-icon btn-sm btn-ghost" title="Copiar quadro atual">
+            <i class="fa-solid fa-copy"></i>
+          </button>
+          <button type="button" id="btn-paste-frame" class="btn btn-icon btn-sm btn-ghost" title="Colar quadro copiado" disabled>
+            <i class="fa-solid fa-paste"></i>
+          </button>
+          <button type="button" id="btn-duplicate-frame" class="btn btn-icon btn-sm btn-ghost" title="Duplicar quadro (Ctrl+D)">
+            <i class="fa-solid fa-clone"></i>
+          </button>
+          <button type="button" id="btn-delete-frame" class="btn btn-icon btn-sm btn-ghost btn-danger-hover" title="Excluir quadro atual">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+          <button type="button" id="btn-add-frame" class="btn btn-sm btn-primary" title="Adicionar novo quadro após o atual (N)">
+            <i class="fa-solid fa-plus"></i>
+            <span class="hide-sm">Quadro</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- GAVETA DE ÁUDIO EXPANSÍVEL -->
+      <div id="audio-timeline-drawer" class="audio-timeline-drawer hidden">
+        <div class="audio-controls-sidebar">
+          <button type="button" id="btn-import-audio" class="btn btn-xs btn-primary" title="Importar áudio MP3, WAV, OGG ou M4A">
+            <i class="fa-solid fa-music"></i>
+            <span>Adicionar Áudio</span>
+          </button>
+          <button type="button" id="btn-open-audio-studio" class="btn btn-xs btn-secondary" title="Gravar microfone ou usar efeitos sonoros locais">
+            <i class="fa-solid fa-microphone"></i>
+            <span>Gravar / SFX</span>
+          </button>
+          <button type="button" id="btn-master-mute" class="btn btn-xs btn-ghost" title="Silenciar áudio durante a edição">
+            <i id="master-mute-icon" class="fa-solid fa-volume-high"></i>
+            <span>Som Ativo</span>
+          </button>
+        </div>
+
+        <div id="audio-tracks-scroll" class="audio-tracks-scroll">
+          <div id="audio-clips-container" class="audio-clips-container">
+            <div id="audio-empty-hint" class="audio-empty-hint">
+              <i class="fa-solid fa-wave-square"></i>
+              <span>Importe uma música/narração ou grave pelo microfone para sincronizar com os quadros</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="selected-audio-bar" class="selected-audio-bar hidden">
+          <span id="sel-audio-name" class="sel-audio-name">Faixa</span>
+          <label class="sel-audio-field">
+            <span>Início (Quadro):</span>
+            <input type="number" id="sel-audio-start-frame" min="1" value="1">
+          </label>
+          <label class="sel-audio-field">
+            <i class="fa-solid fa-volume-high"></i>
+            <input type="range" id="sel-audio-volume" min="0" max="200" value="100">
+            <span id="sel-audio-volume-val">100%</span>
+          </label>
+          <button type="button" id="btn-sel-audio-mute" class="btn btn-icon btn-xs btn-secondary" title="Mutar/Desmutar clipe">
+            <i class="fa-solid fa-volume-xmark"></i>
+          </button>
+          <button type="button" id="btn-sel-audio-delete" class="btn btn-icon btn-xs btn-danger-outline" title="Remover clipe de áudio">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- TIRA HORIZONTAL DE QUADROS (FILMSTRIP) -->
+      <div id="frames-timeline-scroll" class="frames-timeline-scroll">
+        <div id="frames-list" class="frames-list"></div>
+        <button type="button" id="btn-append-frame-end" class="frame-append-btn" title="Adicionar quadro no final (N)">
+          <i class="fa-solid fa-plus"></i>
+          <span>Novo</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       INPUTS OCULTOS PARA ARQUIVOS LOCAIS
+       ========================================================= -->
+  <div class="visually-hidden" aria-hidden="true">
+    <input type="file" id="input-import-image" accept="image/*" multiple>
+    <input type="file" id="input-import-bg-image" accept="image/*">
+    <input type="file" id="input-import-audio" accept="audio/*" multiple>
+    <input type="file" id="input-import-project-file" accept=".json,.zip,application/json,application/zip">
+    <input type="file" id="input-import-project-folder" webkitdirectory directory multiple>
+  </div>
+
+  <!-- =========================================================
+       MODAIS DO SISTEMA
+       ========================================================= -->
+
+  <!-- MODAL 1: NOVO PROJETO / CONFIGURAÇÕES DO PROJETO -->
+  <div id="modal-project-config" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-config-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h2 id="modal-config-title"><i class="fa-solid fa-clapperboard"></i> Novo Projeto</h2>
+        <button type="button" class="btn-modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="form-project-config" class="modal-body">
+        <div class="config-grid">
+          <div class="config-form-col">
+            <div class="form-group">
+              <label for="cfg-project-name">Nome do Projeto</label>
+              <input type="text" id="cfg-project-name" value="Minha Animação" maxlength="60" required>
+            </div>
+
+            <div class="form-group">
+              <label>Proporção do Canvas (Aspect Ratio)</label>
+              <div id="cfg-aspect-pills" class="pills-group">
+                <button type="button" class="pill-btn active" data-ratio="16:9">16:9</button>
+                <button type="button" class="pill-btn" data-ratio="9:16">9:16</button>
+                <button type="button" class="pill-btn" data-ratio="1:1">1:1</button>
+                <button type="button" class="pill-btn" data-ratio="4:3">4:3</button>
+                <button type="button" class="pill-btn" data-ratio="3:4">3:4</button>
+                <button type="button" class="pill-btn" data-ratio="21:9">21:9</button>
+                <button type="button" class="pill-btn" data-ratio="custom">Livre</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-with-action">
+                <label for="cfg-size-preset">Tamanho do Canvas (Pixels)</label>
+                <label class="inline-check">
+                  <input type="checkbox" id="cfg-lock-ratio" checked>
+                  <span>Manter proporção</span>
+                </label>
+              </div>
+              <select id="cfg-size-preset" class="select-control">
+                <option value="1280x720">HD 720p (1280 x 720)</option>
+                <option value="1920x1080">Full HD 1080p (1920 x 1080)</option>
+                <option value="1080x1920">Vertical Reels / Shorts (1080 x 1920)</option>
+                <option value="1080x1080">Quadrado Social (1080 x 1080)</option>
+                <option value="800x600">Clássico 4:3 (800 x 600)</option>
+                <option value="640x640">Rápido / Esboço (640 x 640)</option>
+                <option value="custom">Personalizado</option>
+              </select>
+
+              <div class="dims-inputs-row">
+                <div class="dim-field">
+                  <label for="cfg-width">Largura (px)</label>
+                  <input type="number" id="cfg-width" min="64" max="4096" value="1280" required>
+                </div>
+                <span class="dim-x"><i class="fa-solid fa-xmark"></i></span>
+                <div class="dim-field">
+                  <label for="cfg-height">Altura (px)</label>
+                  <input type="number" id="cfg-height" min="64" max="4096" value="720" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Opções ao redimensionar projeto existente -->
+            <div id="cfg-resize-options" class="form-group resize-box hidden">
+              <label for="cfg-resize-mode">Ao alterar o tamanho do canvas existente:</label>
+              <select id="cfg-resize-mode" class="select-control">
+                <option value="crop">Enquadrar / Expandir (preservar tamanho original dos traços)</option>
+                <option value="scale">Reescalar desenhos para preencher a nova resolução</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <div class="label-with-action">
+                <label for="cfg-fps-input">Taxa de Quadros (FPS)</label>
+                <span id="cfg-fps-desc" class="hint-text">12 FPS — Padrão FlipaClip</span>
+              </div>
+              <div class="fps-control-row">
+                <input type="range" id="cfg-fps-slider" min="1" max="60" value="12">
+                <input type="number" id="cfg-fps-input" min="1" max="60" value="12">
+              </div>
+              <div id="cfg-fps-pills" class="pills-group pills-compact">
+                <button type="button" class="pill-btn" data-fps="8">8</button>
+                <button type="button" class="pill-btn active" data-fps="12">12</button>
+                <button type="button" class="pill-btn" data-fps="15">15</button>
+                <button type="button" class="pill-btn" data-fps="24">24</button>
+                <button type="button" class="pill-btn" data-fps="30">30</button>
+                <button type="button" class="pill-btn" data-fps="60">60</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Cor de Fundo do Canvas</label>
+              <div class="bg-picker-row">
+                <input type="color" id="cfg-bg-color" value="#ffffff">
+                <div id="cfg-bg-swatches" class="mini-swatches">
+                  <button type="button" class="mini-swatch active" data-bg="#ffffff" style="background:#ffffff" title="Branco"></button>
+                  <button type="button" class="mini-swatch" data-bg="#f8f3e6" style="background:#f8f3e6" title="Papel Creme"></button>
+                  <button type="button" class="mini-swatch" data-bg="#111827" style="background:#111827" title="Preto Estúdio"></button>
+                  <button type="button" class="mini-swatch" data-bg="#1e293b" style="background:#1e293b" title="Azul Noturno"></button>
+                  <button type="button" class="mini-swatch" data-bg="#00b140" style="background:#00b140" title="Verde Chroma"></button>
+                </div>
+                <label class="inline-check">
+                  <input type="checkbox" id="cfg-bg-transparent">
+                  <span>Transparente</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="config-preview-col">
+            <span class="preview-title">Prévia do Canvas</span>
+            <div class="cfg-preview-stage">
+              <div id="cfg-canvas-preview" class="cfg-canvas-preview">
+                <span id="cfg-preview-label">1280 x 720</span>
+                <small id="cfg-preview-ratio">16:9 · 12 FPS</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button>
+        <button type="submit" form="form-project-config" id="btn-cfg-submit" class="btn btn-primary">
+          <i class="fa-solid fa-check"></i>
+          <span id="btn-cfg-submit-text">Criar Projeto</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: EXPORTAR ANIMAÇÃO FINAL -->
+  <div id="modal-export-animation" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-export-title">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h2 id="modal-export-title"><i class="fa-solid fa-file-export"></i> Exportar Animação</h2>
+        <button type="button" class="btn-modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="export-formats-grid">
+          <button type="button" class="format-card active" data-export-format="video">
+            <i class="fa-solid fa-film"></i>
+            <strong>Vídeo (MP4 / WebM)</strong>
+            <span>Com áudio sincronizado</span>
+          </button>
+          <button type="button" class="format-card" data-export-format="gif">
+            <i class="fa-solid fa-images"></i>
+            <strong>GIF Animado</strong>
+            <span>Loop universal sem áudio</span>
+          </button>
+          <button type="button" class="format-card" data-export-format="png-zip">
+            <i class="fa-solid fa-file-zipper"></i>
+            <strong>Sequência PNG (.zip)</strong>
+            <span>Quadro a quadro em alta qualidade</span>
+          </button>
+          <button type="button" class="format-card" data-export-format="spritesheet">
+            <i class="fa-solid fa-table-cells"></i>
+            <strong>Sprite Sheet</strong>
+            <span>Folha única PNG + JSON</span>
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="exp-filename">Nome do Arquivo</label>
+          <input type="text" id="exp-filename" value="minha-animacao">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="exp-scale">Escala de Resolução</label>
+            <select id="exp-scale" class="select-control">
+              <option value="1">100% (Original)</option>
+              <option value="0.75">75%</option>
+              <option value="0.5">50%</option>
+              <option value="0.25">25% (Leve)</option>
+            </select>
+            <small id="exp-resolved-dims" class="hint-text">Saída: 1280 x 720 px</small>
+          </div>
+
+          <div class="form-group">
+            <label>Intervalo de Quadros</label>
+            <div class="range-pair">
+              <input type="number" id="exp-range-start" min="1" value="1" aria-label="Quadro inicial">
+              <span>até</span>
+              <input type="number" id="exp-range-end" min="1" value="1" aria-label="Quadro final">
+            </div>
+          </div>
+        </div>
+
+        <div id="exp-video-options" class="exp-extra-options">
+          <div class="form-group">
+            <label for="exp-video-mime">Formato / Codec de Vídeo</label>
+            <select id="exp-video-mime" class="select-control"></select>
+          </div>
+          <label class="switch-row">
+            <span>Incluir faixas de áudio sincronizadas</span>
+            <input type="checkbox" id="exp-include-audio" checked>
+          </label>
+        </div>
+
+        <div id="exp-gif-options" class="exp-extra-options hidden">
+          <label class="switch-row">
+            <span>Repetir em loop infinito</span>
+            <input type="checkbox" id="exp-gif-loop" checked>
+          </label>
+        </div>
+
+        <div id="exp-png-options" class="exp-extra-options hidden">
+          <label class="switch-row">
+            <span>Preservar fundo transparente (ignorar cor do papel)</span>
+            <input type="checkbox" id="exp-transparent-bg">
+          </label>
+        </div>
+
+        <div id="exp-sheet-options" class="exp-extra-options hidden">
+          <div class="form-group">
+            <label for="exp-sheet-cols">Colunas da Grade</label>
+            <input type="number" id="exp-sheet-cols" min="1" max="50" value="4">
+          </div>
+        </div>
+
+        <div id="exp-progress-wrap" class="progress-wrap hidden">
+          <div class="progress-bar-bg">
+            <div id="exp-progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+          <span id="exp-progress-label">Preparando renderização...</span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal>Fechar</button>
+        <button type="button" id="btn-start-export" class="btn btn-primary">
+          <i class="fa-solid fa-download"></i>
+          <span>Renderizar e Baixar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EXPORTAR / IMPORTAR PROJETO (.JSON OU PASTA) -->
+  <div id="modal-project-transfer" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-transfer-title">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h2 id="modal-transfer-title"><i class="fa-solid fa-folder-open"></i> Exportar / Importar Projeto</h2>
+        <button type="button" class="btn-modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="transfer-export-panel" class="transfer-section">
+          <h3><i class="fa-solid fa-file-export"></i> Exportar Projeto Salvo</h3>
+          <p class="section-desc">Salve uma cópia completa com todos os quadros, camadas, FPS, configurações e áudios para backup ou edição em outro dispositivo.</p>
+
+          <div class="transfer-cards-grid">
+            <button type="button" id="btn-do-export-json" class="transfer-card">
+              <i class="fa-solid fa-file-code"></i>
+              <strong>Arquivo .JSON</strong>
+              <span>Arquivo único portátil contendo todo o projeto</span>
+            </button>
+
+            <button type="button" id="btn-do-export-folder" class="transfer-card">
+              <i class="fa-solid fa-folder-open"></i>
+              <strong>Pasta Local</strong>
+              <span>Grava project.json, frames/ e audio/ em uma pasta do disco</span>
+            </button>
+
+            <button type="button" id="btn-do-export-zip" class="transfer-card">
+              <i class="fa-solid fa-file-zipper"></i>
+              <strong>Pasta Compactada (.ZIP)</strong>
+              <span>Mesma estrutura de pasta compatível com qualquer navegador</span>
+            </button>
+          </div>
+
+          <label class="switch-row switch-compact">
+            <span>Incluir imagens compostas finais na subpasta frames/</span>
+            <input type="checkbox" id="exp-folder-include-composites" checked>
+          </label>
+        </div>
+
+        <hr class="modal-sep">
+
+        <div class="transfer-section">
+          <h3><i class="fa-solid fa-file-import"></i> Importar Projeto Existente</h3>
+          <p class="section-desc">Restaure um projeto a partir de um arquivo <strong>.json</strong>, arquivo <strong>.zip</strong> ou diretamente de uma <strong>pasta</strong> exportada anteriormente.</p>
+
+          <div class="import-actions-row">
+            <button type="button" id="btn-do-import-file" class="btn btn-secondary">
+              <i class="fa-solid fa-file-code"></i>
+              <span>Selecionar .JSON ou .ZIP</span>
+            </button>
+            <button type="button" id="btn-do-import-folder" class="btn btn-secondary">
+              <i class="fa-solid fa-folder-open"></i>
+              <span>Selecionar Pasta</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal>Concluído</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ESTÚDIO DE ÁUDIO (MICROFONE E EFEITOS LOCAIS) -->
+  <div id="modal-audio-studio" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-audio-title">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h2 id="modal-audio-title"><i class="fa-solid fa-microphone"></i> Gravar Voz e Efeitos Sonoros</h2>
+        <button type="button" class="btn-modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button type="button" class="tab-btn active" data-audio-tab="mic">
+            <i class="fa-solid fa-microphone"></i> Gravar Microfone
+          </button>
+          <button type="button" class="tab-btn" data-audio-tab="sfx">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Efeitos Sonoros (SFX)
+          </button>
+        </div>
+
+        <!-- Aba Microfone -->
+        <div id="audio-tab-mic" class="audio-tab-panel">
+          <div class="mic-visualizer-box">
+            <canvas id="mic-level-canvas" width="440" height="80"></canvas>
+            <div id="mic-timer" class="mic-timer">00:00.0</div>
+            <div id="mic-countdown-badge" class="mic-countdown hidden">3</div>
+          </div>
+
+          <label class="switch-row">
+            <span>Contagem regressiva de 3 segundos antes de gravar</span>
+            <input type="checkbox" id="mic-countdown-toggle" checked>
+          </label>
+
+          <div class="mic-controls-row">
+            <button type="button" id="btn-mic-record" class="btn btn-danger">
+              <i class="fa-solid fa-microphone"></i>
+              <span>Iniciar Gravação</span>
+            </button>
+            <button type="button" id="btn-mic-stop" class="btn btn-secondary hidden">
+              <i class="fa-solid fa-stop"></i>
+              <span>Parar</span>
+            </button>
+            <button type="button" id="btn-mic-preview" class="btn btn-secondary hidden">
+              <i class="fa-solid fa-play"></i>
+              <span>Ouvir</span>
+            </button>
+            <button type="button" id="btn-mic-insert" class="btn btn-primary hidden">
+              <i class="fa-solid fa-plus"></i>
+              <span>Inserir na Timeline</span>
+            </button>
+          </div>
+          <p id="mic-status-hint" class="hint-text">A gravação será inserida exatamente no quadro atual da timeline.</p>
+        </div>
+
+        <!-- Aba SFX Sintetizados Localmente -->
+        <div id="audio-tab-sfx" class="audio-tab-panel hidden">
+          <p class="hint-text">Efeitos gerados instantaneamente no navegador sem precisar de internet:</p>
+          <div id="sfx-presets-list" class="sfx-list">
+            <div class="sfx-item" data-sfx="pop">
+              <div class="sfx-info">
+                <strong>Pop Cartoon</strong>
+                <span>Estalo curto e suave (0.18s)</span>
+              </div>
+              <div class="sfx-actions">
+                <button type="button" class="btn btn-xs btn-secondary btn-sfx-play"><i class="fa-solid fa-play"></i></button>
+                <button type="button" class="btn btn-xs btn-primary btn-sfx-add"><i class="fa-solid fa-plus"></i> Inserir</button>
+              </div>
+            </div>
+
+            <div class="sfx-item" data-sfx="boing">
+              <div class="sfx-info">
+                <strong>Boing / Pulo</strong>
+                <span>Mola elástica para quique (0.45s)</span>
+              </div>
+              <div class="sfx-actions">
+                <button type="button" class="btn btn-xs btn-secondary btn-sfx-play"><i class="fa-solid fa-play"></i></button>
+                <button type="button" class="btn btn-xs btn-primary btn-sfx-add"><i class="fa-solid fa-plus"></i> Inserir</button>
+              </div>
+            </div>
+
+            <div class="sfx-item" data-sfx="whoosh">
+              <div class="sfx-info">
+                <strong>Whoosh / Movimento Rápido</strong>
+                <span>Vento de ação e golpe (0.35s)</span>
+              </div>
+              <div class="sfx-actions">
+                <button type="button" class="btn btn-xs btn-secondary btn-sfx-play"><i class="fa-solid fa-play"></i></button>
+                <button type="button" class="btn btn-xs btn-primary btn-sfx-add"><i class="fa-solid fa-plus"></i> Inserir</button>
+              </div>
+            </div>
+
+            <div class="sfx-item" data-sfx="laser">
+              <div class="sfx-info">
+                <strong>Laser Sci-Fi</strong>
+                <span>Feixe de energia descendente (0.28s)</span>
+              </div>
+              <div class="sfx-actions">
+                <button type="button" class="btn btn-xs btn-secondary btn-sfx-play"><i class="fa-solid fa-play"></i></button>
+                <button type="button" class="btn btn-xs btn-primary btn-sfx-add"><i class="fa-solid fa-plus"></i> Inserir</button>
+              </div>
+            </div>
+
+            <div class="sfx-item" data-sfx="coin">
+              <div class="sfx-info">
+                <strong>Moeda / Conquista</strong>
+                <span>Dois tons brilhantes estilo retrô (0.35s)</span>
+              </div>
+              <div class="sfx-actions">
+                <button type="button" class="btn btn-xs btn-secondary btn-sfx-play"><i class="fa-solid fa-play"></i></button>
+                <button type="button" class="btn btn-xs btn-primary btn-sfx-add"><i class="fa-solid fa-plus"></i> Inserir</button>
+              </div>
+            </div>
+
+            <div class="sfx-item" data-sfx="impact">
+              <div class="sfx-info">
+                <strong>Impacto / Batida</strong>
+                <span>Grave percussivo seco (0.30s)</span>
+              </div>
+              <div class="sfx-actions">
+                <button type="button" class="btn btn-xs btn-secondary btn-sfx-play"><i class="fa-solid fa-play"></i></button>
+                <button type="button" class="btn btn-xs btn-primary btn-sfx-add"><i class="fa-solid fa-plus"></i> Inserir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal>Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ATALHOS E AJUDA -->
+  <div id="modal-shortcuts" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-shortcuts-title">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h2 id="modal-shortcuts-title"><i class="fa-solid fa-keyboard"></i> Atalhos do Teclado</h2>
+        <button type="button" class="btn-modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="shortcuts-columns">
+          <div class="shortcut-group">
+            <h4>Ferramentas</h4>
+            <ul>
+              <li><kbd>B</kbd> <span>Pincel / Desenhar</span></li>
+              <li><kbd>E</kbd> <span>Borracha</span></li>
+              <li><kbd>G</kbd> <span>Balde de Tinta</span></li>
+              <li><kbd>L</kbd> <span>Selecionar (Laço/Retângulo)</span></li>
+              <li><kbd>U</kbd> <span>Formas e Réguas</span></li>
+              <li><kbd>T</kbd> <span>Texto</span></li>
+              <li><kbd>I</kbd> <span>Conta-gotas</span></li>
+              <li><kbd>[</kbd> / <kbd>]</kbd> <span>Diminuir / Aumentar tamanho</span></li>
+            </ul>
+          </div>
+
+          <div class="shortcut-group">
+            <h4>Animação e Palco</h4>
+            <ul>
+              <li><kbd>Espaço</kbd> <span>Reproduzir / Pausar</span></li>
+              <li><kbd>Espaço + Arrastar</kbd> <span>Mover o palco (Pan)</span></li>
+              <li><kbd>Seta Esq / Dir</kbd> <span>Quadro anterior / Próximo</span></li>
+              <li><kbd>N</kbd> <span>Novo quadro após o atual</span></li>
+              <li><kbd>Ctrl + D</kbd> <span>Duplicar quadro atual</span></li>
+              <li><kbd>O</kbd> <span>Ativar / Desativar Onion Skin</span></li>
+              <li><kbd>Ctrl + Z</kbd> / <kbd>Ctrl + Y</kbd> <span>Desfazer / Refazer</span></li>
+              <li><kbd>Ctrl + C / X / V</kbd> <span>Copiar, Recortar e Colar</span></li>
+              <li><kbd>Ctrl + 0</kbd> <span>Ajustar canvas na tela</span></li>
+              <li><kbd>Ctrl + S</kbd> <span>Salvar projeto agora</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal>Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: DIÁLOGO DE CONFIRMAÇÃO -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="confirm-title"><i class="fa-solid fa-circle-info"></i> Confirmar Ação</h2>
+        <button type="button" class="btn-modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message">Tem certeza de que deseja continuar?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-confirm-cancel" class="btn btn-secondary" data-close-modal>Cancelar</button>
+        <button type="button" id="btn-confirm-accept" class="btn btn-danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU CONTEXTUAL DINÂMICO E NOTIFICAÇÕES TOAST -->
+  <div id="context-menu" class="context-menu hidden" role="menu"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- SCRIPTS LOCAIS NA ORDEM DE DEPENDÊNCIA -->
+  <script defer src="storage.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
